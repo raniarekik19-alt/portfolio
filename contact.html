@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Rania Rekik</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="topnav">
+        <a href="index.html">Accueil</a>
+        <a href="parcours.html">Parcours</a>
+        <a href="competences.html">Compétences</a>
+        <a href="stages.html">Stages</a>
+        <a href="evenements.html">Événements</a>
+        <a href="matieres.html">Matières</a>
+        <a href="passions.html">Passions</a>
+        <a href="quizz.html">Quiz</a>
+        <a class="active" href="contact.html">Contact</a>
+        <a href="temoignages.html">Témoignage</a>
+    </div>
+</nav>
+
+<main>
+    <h1 class="title">Contactez-moi</h1>
+
+    <section class="contact-section">
+        <p>Vous pouvez m’envoyer un message via ce formulaire, je vous répondrai dans les plus brefs délais.</p>
+
+        <!-- FORMULAIRE CORRIGÉ -->
+        <form class="contact-form" id="contactForm">
+            <div class="form-group">
+                <label for="name">Nom :</label>
+                <input type="text" id="name" name="name" placeholder="Votre nom" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email :</label>
+                <input type="email" id="email" name="email" placeholder="Votre email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="subject">Sujet :</label>
+                <input type="text" id="subject" name="subject" placeholder="Objet de votre message" required>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message :</label>
+                <textarea id="message" name="message" rows="6" placeholder="Écrivez votre message ici..." required></textarea>
+            </div>
+
+            <button type="submit">Envoyer</button>
+        </form>
+
+        <!-- MESSAGE DE SUCCÈS -->
+        <p id="successMessage" style="display:none; color: green; margin-top:15px;">
+            ✅ Message envoyé avec succès !
+        </p>
+    </section>
+</main>
+
+<script>
+(function() {
+    emailjs.init("EkPzPa8CUSlHIzE-L");
+})();
+
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    emailjs.sendForm(
+        "service_wuy3272",
+        "template_k05eb1m",
+        this
+    ).then(function() {
+        alert("✅ Message envoyé !");
+        document.getElementById("contactForm").reset();
+    }, function(error) {
+        alert("❌ Erreur lors de l'envoi");
+        console.log(error);
+    });
+});
+</script>

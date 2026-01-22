@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - Rania Rekik</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="topnav">
+        <a href="index.html">Accueil</a>
+        <a href="parcours.html">Parcours</a>
+        <a href="competences.html">Compétences</a>
+        <a href="stages.html">Stages</a>
+        <a href="evenements.html">Événements</a>
+        <a href="matieres.html">Matières</a>
+        <a href="passions.html">Passions</a>
+        <a class="active" href="quizz.html">Quiz</a>
+        <a href="contact.html">Contact</a>
+        <a href="temoignage.html">Témoignage</a>
+    </div>
+</nav>
+
+<main>
+    <h1 class="title">Quiz Informatique et Génie Logiciel</h1>
+    <form id="quizForm">
+        
+        <div class="question">
+            <p>1. Quel langage est principalement utilisé pour le développement web côté client ?</p>
+            <label><input type="radio" name="q1" value="JavaScript"> JavaScript</label><br>
+            <label><input type="radio" name="q1" value="Python"> Python</label><br>
+            <label><input type="radio" name="q1" value="C++"> C++</label><br>
+        </div>
+
+        <div class="question">
+            <p>2. Quel outil est utilisé pour le versionnage du code ?</p>
+            <label><input type="radio" name="q2" value="Git"> Git</label><br>
+            <label><input type="radio" name="q2" value="VS Code"> VS Code</label><br>
+            <label><input type="radio" name="q2" value="Excel"> Excel</label><br>
+        </div>
+
+        <div class="question">
+            <p>3. Quelle est la fonction principale d’un SGBD ?</p>
+            <label><input type="radio" name="q3" value="Stocker et gérer les données"> Stocker et gérer les données</label><br>
+            <label><input type="radio" name="q3" value="Compiler du code"> Compiler du code</label><br>
+            <label><input type="radio" name="q3" value="Déboguer le code"> Déboguer le code</label><br>
+        </div>
+
+        <div class="question">
+            <p>4. Quelle carte est souvent utilisée pour les projets IoT ?</p>
+            <label><input type="radio" name="q4" value="Arduino"> Arduino</label><br>
+            <label><input type="radio" name="q4" value="Raspberry Pi"> Raspberry Pi</label><br>
+            <label><input type="radio" name="q4" value="ESP32"> ESP32</label><br>
+        </div>
+
+        <div class="question">
+            <p>5. Quelle méthode est utilisée pour gérer un projet logiciel de manière itérative ?</p>
+            <label><input type="radio" name="q5" value="Agile"> Agile</label><br>
+            <label><input type="radio" name="q5" value="Cascade"> Cascade</label><br>
+            <label><input type="radio" name="q5" value="Waterfall"> Waterfall</label><br>
+        </div>
+
+        <div class="question">
+            <p>6. Quel langage est souvent utilisé pour le développement de scripts et d’automatisation ?</p>
+            <label><input type="radio" name="q6" value="Python"> Python</label><br>
+            <label><input type="radio" name="q6" value="Java"> Java</label><br>
+            <label><input type="radio" name="q6" value="HTML"> HTML</label><br>
+        </div>
+
+        <div class="question">
+            <p>7. Dans un réseau, que fait un routeur ?</p>
+            <label><input type="radio" name="q7" value="Dirige le trafic entre réseaux"> Dirige le trafic entre réseaux</label><br>
+            <label><input type="radio" name="q7" value="Stocke les fichiers"> Stocke les fichiers</label><br>
+            <label><input type="radio" name="q7" value="Compile du code"> Compile du code</label><br>
+        </div>
+
+        <div class="question">
+            <p>8. Quelle est la fonction principale de l’IA dans ton projet PFE ?</p>
+            <label><input type="radio" name="q8" value="Estimer la productivité des parcelles d’oliviers"> Estimer la productivité des parcelles d’oliviers</label><br>
+            <label><input type="radio" name="q8" value="Créer des jeux vidéo"> Créer des jeux vidéo</label><br>
+            <label><input type="radio" name="q8" value="Envoyer des emails"> Envoyer des emails</label><br>
+        </div>
+
+        <div class="question">
+            <p>9. Quel protocole est utilisé pour sécuriser la communication web ?</p>
+            <label><input type="radio" name="q9" value="HTTPS"> HTTPS</label><br>
+            <label><input type="radio" name="q9" value="HTTP"> HTTP</label><br>
+            <label><input type="radio" name="q9" value="FTP"> FTP</label><br>
+        </div>
+
+        <div class="question">
+            <p>10. Quel système d’exploitation est couramment utilisé pour l’embarqué et l’IoT ?</p>
+            <label><input type="radio" name="q10" value="Linux"> Linux</label><br>
+            <label><input type="radio" name="q10" value="Windows"> Windows</label><br>
+            <label><input type="radio" name="q10" value="MacOS"> MacOS</label><br>
+        </div>
+
+        <button type="button" onclick="submitQuiz()">Valider</button>
+    </form>
+
+    <div id="result"></div>
+
+</main>
+
+<script>
+function submitQuiz() {
+    const answers = {
+        q1: "JavaScript",
+        q2: "Git",
+        q3: "Stocker et gérer les données",
+        q4: "Arduino",
+        q5: "Agile",
+        q6: "Python",
+        q7: "Dirige le trafic entre réseaux",
+        q8: "Estimer la productivité des parcelles d’oliviers",
+        q9: "HTTPS",
+        q10: "Linux"
+    };
+
+    let score = 0;
+    let correctAnswersList = "";
+
+    for (let i = 1; i <= 10; i++) {
+        const q = "q" + i;
+        const selected = document.querySelector(`input[name=${q}]:checked`);
+        if (selected) {
+            if (selected.value === answers[q]) {
+                score++;
+            } else {
+                correctAnswersList += `<p>Question ${i} : ${answers[q]}</p>`;
+            }
+        } else {
+            correctAnswersList += `<p>Question ${i} : ${answers[q]}</p>`;
+        }
+    }
+
+    document.getElementById("result").innerHTML = `
+        <h2>Votre score : ${score}/10</h2>
+        <h3>Réponses correctes :</h3>
+        ${correctAnswersList}
+    `;
+}
+</script>
+
+</body>
+</html>
+
